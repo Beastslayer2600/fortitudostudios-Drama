@@ -40,7 +40,7 @@ You already own `fortitudostudios.site` and already run `studio.` as a
 subdomain on the multipage project, so this is the same pattern.
 
 1. Vercel → **fortitudostudios-drama** → Settings → **Domains**
-2. Add `drama.fortitudostudios.site`
+2. Add `drama.fortitudostudios.com`
 3. At your registrar's DNS, add the record Vercel shows you:
 
    | Type | Name | Value |
@@ -50,7 +50,7 @@ subdomain on the multipage project, so this is the same pattern.
 4. SSL is issued automatically once DNS propagates — usually minutes.
 
 Every canonical URL, the sitemap, robots.txt and all the social preview tags
-already point at `drama.fortitudostudios.site`.
+already point at `drama.fortitudostudios.com`.
 
 ### Step 4 — Give the enquiry form its own inbox
 
@@ -64,7 +64,7 @@ immediately, but drama enquiries will land mixed in with your Liberty leads.
 4. Deliver to `gertjiefourie@icloud.com`
 5. **Add a second template** for checklist requests that replies automatically
    with the PDF link:
-   `https://drama.fortitudostudios.site/assets/Eisteddfod-Preparation-Checklist.pdf`
+   `https://drama.fortitudostudios.com/assets/Eisteddfod-Preparation-Checklist.pdf`
 6. Copy the new template ID into `script.js`:
 
 ```js
@@ -143,7 +143,7 @@ quotes will confirm or correct them — worth doing in the first fortnight.
 
 ## Once you are live
 
-1. **Google Search Console** — add `drama.fortitudostudios.site`, submit `sitemap.xml`.
+1. **Google Search Console** — add `drama.fortitudostudios.com`, submit `sitemap.xml`.
 2. **Your adjudication network first.** Personal messages to teachers and convenors you actually know. Free, and it converts far better than advertising. Online delivery means every contact in every province is now reachable, which is exactly the advantage this positioning buys you.
 3. **Post the checklist, not the sales pitch.** In eisteddfod parent groups, a genuinely useful free PDF from an adjudicator will travel further than any advert. The coaching offer is on page three where it belongs.
 4. Paid advertising last, and only once the site is converting.
