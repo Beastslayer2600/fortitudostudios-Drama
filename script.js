@@ -5,7 +5,7 @@ document.documentElement.classList.add("js");
    2. Sticky header state
    3. Mobile navigation
    4. EmailJS enquiry + lead-magnet forms
-   5. Stage spotlight follows pointer
+   5. Follow-spot (pointer, touch drift, opening cue)
    6. Scroll reveal
    -------------------------------------------------------------------------
 */
@@ -160,25 +160,82 @@ document.querySelectorAll("[data-emailjs-form]").forEach((form) => {
   });
 });
 
-/* Stage spotlight follows pointer (desktop, motion OK) */
+/* Follow-spot: the stage is dark except where the spot lands.
+   Desktop: follows the pointer with a soft lag. Touch: drifts on its own, tap to move it.
+   First visit per session: house lights drop, then the spot flickers on.
+   Reduced motion: lit, still, centred. Paused while the hero is off-screen. */
 (() => {
   const stage = document.querySelector("[data-stage]");
   if (!stage) return;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const coarse = window.matchMedia("(pointer: coarse)").matches;
-  if (reduce || coarse) return;
 
-  let raf = 0;
-  const apply = (x) => {
-    raf = 0;
-    const clamped = Math.min(72, Math.max(28, x * 100));
-    stage.style.setProperty("--spot-x", clamped + "%");
+  const set = (x, y) => {
+    stage.style.setProperty("--spot-x", x.toFixed(2) + "%");
+    stage.style.setProperty("--pool-y", y.toFixed(2) + "%");
   };
-  stage.addEventListener("pointermove", (e) => {
+
+  if (reduce) {
+    stage.classList.add("is-lit");
+    set(50, 74);
+    return;
+  }
+
+  // Opening cue, once per session.
+  let seen = false;
+  try { seen = sessionStorage.getItem("fs-cue") === "1"; sessionStorage.setItem("fs-cue", "1"); } catch (e) { /* storage blocked */ }
+  if (seen) {
+    stage.classList.add("is-lit");
+  } else {
+    stage.classList.add("is-dark");
+    setTimeout(() => {
+      stage.classList.remove("is-dark");
+      stage.classList.add("is-lit", "is-cue");
+    }, 450);
+  }
+
+  const cur = { x: 50, y: 74 };
+  const target = { x: 50, y: 74 };
+  let pointerAt = 0;
+  let visible = true;
+  let raf = 0;
+  const t0 = performance.now();
+
+  const clampX = (v) => Math.min(80, Math.max(20, v));
+  const clampY = (v) => Math.min(88, Math.max(56, v));
+
+  const toStage = (e) => {
     const r = stage.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width;
-    if (!raf) raf = requestAnimationFrame(() => apply(x));
-  }, { passive: true });
+    target.x = clampX(((e.clientX - r.left) / r.width) * 100);
+    target.y = clampY(56 + ((e.clientY - r.top) / r.height) * 32);
+    pointerAt = performance.now();
+  };
+
+  if (!coarse) stage.addEventListener("pointermove", toStage, { passive: true });
+  stage.addEventListener("pointerdown", toStage, { passive: true });
+
+  const loop = (now) => {
+    raf = 0;
+    if (!visible || document.hidden) return;
+    // Drift when idle on touch (or after 4s without a pointer on desktop).
+    const idle = now - pointerAt > (coarse ? 3500 : 4000);
+    if (idle) {
+      const t = (now - t0) / 1000;
+      target.x = 50 + Math.sin(t * 0.35) * 22;
+      target.y = 74 + Math.sin(t * 0.61) * 8;
+    }
+    const k = idle ? 0.025 : 0.09;
+    cur.x += (target.x - cur.x) * k;
+    cur.y += (target.y - cur.y) * k;
+    set(cur.x, cur.y);
+    raf = requestAnimationFrame(loop);
+  };
+  const start = () => { if (!raf) raf = requestAnimationFrame(loop); };
+
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }).observe(stage);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) start(); });
+  set(cur.x, cur.y);
+  start();
 })();
 
 /* Scroll reveal ----------------------------------------------------------- */
