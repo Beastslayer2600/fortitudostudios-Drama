@@ -19,6 +19,7 @@
     <meta name="twitter:title" content="Online Eisteddfod & Drama Coaching SA | Fortitudo Studios">
     <meta name="twitter:description" content="Perform to the mark sheet — not the applause. Live online coaching anywhere in South Africa.">
     <meta name="twitter:image" content="https://drama.fortitudostudios.com/assets/stage-hero.jpg">
+    <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&sessionStorage.getItem("fs-cue")!=="1")document.documentElement.classList.add("fs-cue")}catch(e){}</script>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,7 +58,11 @@
         <div class="stage-3d" aria-hidden="true">
           <div class="stage-curtain left"></div>
           <div class="stage-curtain right"></div>
+          <div class="stage-lamp"></div>
           <div class="stage-beam" data-spot></div>
+          <canvas class="stage-motes" data-motes></canvas>
+          <div class="stage-pool"></div>
+          <div class="stage-house"></div>
           <div class="stage-dust"></div>
           <div class="stage-floor"></div>
           <div class="stage-footlights"></div>
@@ -70,10 +75,15 @@
             <span>Eisteddfod</span><span>·</span><span>Acting</span><span>·</span><span>Voice</span><span>·</span><span>Speeches</span><span>·</span><span>Debate</span><span>·</span><span>Presence</span><span>·</span><span>Marks</span><span>·</span>
           </div>
         </div>
+        <div class="curtain-intro" aria-hidden="true" data-curtain>
+          <div class="ci ci-left"></div>
+          <div class="ci ci-right"></div>
+          <div class="ci-pelmet"></div>
+        </div>
         <div class="hero-content">
           <div class="hero-badge" aria-hidden="true">FS</div>
           <p class="eyebrow">Adjudicator · Allegretto Inter-Provincial Eisteddfod</p>
-          <h1 class="hero-title">Perform to the mark sheet — not the applause.</h1>
+          <h1 class="hero-title" data-light-title>Perform to the mark sheet — not the applause.</h1>
           <p class="hero-copy">Most coaches train for the stage. I train for the person with the pencil. I adjudicate for the Allegretto Inter-Provincial Eisteddfod — so your child learns what actually scores: piece selection, interpretation, timing, projection, presence.</p>
           <p class="hero-copy tagline-line">Live on Teams. Pretoria, Polokwane, Plett — same standard.</p>
           <div class="hero-actions">
